@@ -350,21 +350,21 @@ body {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 8px;
+  gap: 12px;
 }
 
 .carousel-dot {
-  width: 10px;
-  height: 10px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.35);
   cursor: pointer;
 }
 
 .carousel-dot.active {
   background: #fff;
-  width: 24px;
+  width: 32px;
   border-radius: 999px;
 }
 
@@ -679,10 +679,10 @@ body {
 
 .whatsapp-close {
   position: absolute;
-  top: -8px;
-  right: -6px;
-  width: 24px;
-  height: 24px;
+  top: -10px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 2px solid #fff;
   background: #0f172a;

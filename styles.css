@@ -321,9 +321,25 @@ body {
   color: #fff;
 }
 
+.slide-caption .slide-title,
 .slide-caption h3 {
   font-size: 1.35rem;
+  font-weight: 700;
   margin-bottom: 4px;
+}
+
+.facility-card .card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.social-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
 }
 
 .carousel-btn {

@@ -3,7 +3,7 @@
  * Sends confirmation email from ps0871249@gmail.com
  */
 
-const PG_CONTACT_NUMBER = '+91 7024343552';
+const PG_CONTACT_NUMBER = '+91 8200673143';
 const PG_SENDER_EMAIL = 'ps0871249@gmail.com';
 const PG_MAPS_LINK = 'https://maps.app.goo.gl/kT7Y8XR5ZSjLfrKP9';
 
@@ -48,7 +48,7 @@ function sendBookingConfirmationEmail(data) {
           </tr>
         </table>
         <p>For quick confirmation or any questions, feel free to call or WhatsApp us directly:</p>
-        <p style="font-size: 16px;"><strong>📞 Contact Number: <a href="tel:+917024343552" style="color: #1d4ed8;">${PG_CONTACT_NUMBER}</a></strong></p>
+        <p style="font-size: 16px;"><strong>📞 Contact Number: <a href="tel:+918200673143" style="color: #1d4ed8;">${PG_CONTACT_NUMBER}</a></strong></p>
         <p><a href="${PG_MAPS_LINK}" style="display: inline-block; background: #1d4ed8; color: #ffffff; padding: 10px 18px; text-decoration: none; border-radius: 6px;">View PG on Google Maps</a></p>
         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
         <p style="font-size: 13px; color: #475569; margin: 0;">Warm regards,<br/><strong>Dev Son's PG</strong><br/>Email: ${PG_SENDER_EMAIL} | Phone: ${PG_CONTACT_NUMBER}</p>

@@ -36,7 +36,7 @@
     "name": "Dev Son's PG",
     "description": "Best PG in Gota, Sola, and Chanakyapuri, Ahmedabad offering AC and Non-AC rooms with breakfast, lunch, dinner (except Sunday), washing machine, 24/7 cold water, and attached lat & bath.",
     "url": "https://devsons-pg.example.com/",
-    "telephone": "+917024343552",
+    "telephone": "+918200673143",
     "email": "ps0871249@gmail.com",
     "hasMap": "https://maps.app.goo.gl/kT7Y8XR5ZSjLfrKP9",
     "address": {
@@ -109,10 +109,12 @@
         <span>Dev Son's <strong>PG</strong></span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#gallery">Gallery</a>
+        <a href="#gallery">Carousel</a>
+        <a href="#photo-gallery">Photos</a>
         <a href="#rooms">Rooms &amp; Assets</a>
         <a href="#facilities">Facilities</a>
         <a href="#reviews">Reviews</a>
+        <a href="#location-map">Location</a>
         <a href="#book-bed" class="btn btn-sm btn-primary">Book Your Bed</a>
       </nav>
     </div>
@@ -163,7 +165,7 @@
               <li>✅ Free 24/7 Wi-Fi &amp; Regular Cleaning</li>
               <li>✅ Washing Machine &amp; Personal Almirah</li>
             </ul>
-            <a href="tel:+917024343552" class="call-link">Call Now: +91 7024343552</a>
+            <a href="tel:+918200673143" class="call-link">Call Now: +91 8200673143</a>
           </div>
         </div>
       </div>
@@ -213,6 +215,57 @@
           <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">&#10094;</button>
           <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">&#10095;</button>
           <div class="carousel-dots" id="carouselDots" aria-label="Slide pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="photo-gallery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Google Maps Photos</span>
+          <h2>Photo Gallery</h2>
+          <p>Browse our building exterior, furnished rooms, beds, almirahs, and attached washrooms.</p>
+        </div>
+
+        <div class="gallery-filters" role="tablist" aria-label="Photo categories">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="exterior" type="button">Exterior</button>
+          <button class="filter-btn" data-filter="rooms" type="button">Rooms &amp; Beds</button>
+          <button class="filter-btn" data-filter="washroom" type="button">Washroom</button>
+        </div>
+
+        <div class="photo-grid" id="photoGrid">
+          <figure class="photo-item" data-category="exterior">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80" alt="Dev Son's PG Building Exterior Front View" loading="lazy" />
+            <figcaption>PG Building Exterior</figcaption>
+          </figure>
+          <figure class="photo-item" data-category="rooms">
+            <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80" alt="Dev Son's PG Furnished Room with Beds and Almirah" loading="lazy" />
+            <figcaption>Furnished Room &amp; Almirah</figcaption>
+          </figure>
+          <figure class="photo-item" data-category="washroom">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Clean Attached Lat and Bath at Dev Son's PG" loading="lazy" />
+            <figcaption>Attached Lat &amp; Bath</figcaption>
+          </figure>
+          <figure class="photo-item" data-category="exterior">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80" alt="Dev Son's PG Side Exterior View" loading="lazy" />
+            <figcaption>Building Side View</figcaption>
+          </figure>
+          <figure class="photo-item" data-category="rooms">
+            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80" alt="Twin Sharing AC Room at Dev Son's PG" loading="lazy" />
+            <figcaption>AC Room with Fan &amp; Window</figcaption>
+          </figure>
+          <figure class="photo-item" data-category="rooms">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80" alt="Single Bed with Personalized Electricity Board" loading="lazy" />
+            <figcaption>Bed &amp; Personal Switchboard</figcaption>
+          </figure>
+        </div>
+
+        <div class="reviews-cta" style="margin-top: 28px;">
+          <a href="https://maps.app.goo.gl/kT7Y8XR5ZSjLfrKP9" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            View All Photos on Google Maps
+          </a>
         </div>
       </div>
     </section>
@@ -391,6 +444,29 @@
       </div>
     </section>
 
+    <!-- Google Map Embed Section -->
+    <section id="location-map" class="section bg-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Find Us Easily</span>
+          <h2>Dev Son's PG on Google Maps</h2>
+          <p>Located near Sola Bhagvat, Gota &amp; Chanakyapuri, Ahmedabad.</p>
+        </div>
+        <div class="map-embed-wrapper">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m16!1m11!1m3!1d3!2d72.53202003976148!3d23.077092931220086!2m2!1f0!2f90!3m2!1i1024!2i768!4f75!3m3!1m2!1s0x395e858de408a33d%3A0xce4edf4600431aa7!2sDev%20Son's%20PG!4v1798044619074"
+            width="600"
+            height="450"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Dev Son's PG Location on Google Maps"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact / Book Your Bed Form -->
     <section id="book-bed" class="section bg-light">
       <div class="container booking-grid">
@@ -401,7 +477,7 @@
           <div class="contact-details">
             <div>
               <strong>Phone / WhatsApp:</strong>
-              <a href="tel:+917024343552">+91 7024343552</a>
+              <a href="tel:+918200673143">+91 8200673143</a>
             </div>
             <div>
               <strong>Email:</strong>
@@ -491,7 +567,7 @@
   <div class="whatsapp-widget" id="whatsappWidget">
     <button class="whatsapp-close" id="closeWhatsapp" aria-label="Close WhatsApp button" title="Close">&times;</button>
     <a
-      href="https://wa.me/917024343552?text=Hello%20Dev%20Son%27s%20PG%2C%20i%20want%20to%20know%20about%20the%20room%20availability."
+      href="https://wa.me/918200673143?text=Hello%20Dev%20Son%27s%20PG%2C%20i%20want%20to%20know%20about%20the%20room%20availability."
       target="_blank"
       rel="noopener noreferrer"
       class="whatsapp-btn"

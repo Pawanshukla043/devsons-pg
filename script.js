@@ -61,6 +61,21 @@ document.addEventListener('DOMContentLoaded', () => {
     whatsappWidget?.classList.add('hidden');
   });
 
+  // Photo Gallery category filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const photoItems = document.querySelectorAll('.photo-item');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      photoItems.forEach((item) => {
+        const category = item.getAttribute('data-category');
+        item.classList.toggle('hidden', filter !== 'all' && category !== filter);
+      });
+    });
+  });
+
   // Booking form submission to Google Apps Script
   const bookingForm = document.getElementById('bookingForm');
   const submitBtn = document.getElementById('submitBtn');
@@ -102,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formStatus.className = 'form-status success';
       bookingForm.reset();
     } catch (err) {
-      formStatus.textContent = 'Something went wrong. Please try again or contact us on WhatsApp (+91 7024343552).';
+      formStatus.textContent = 'Something went wrong. Please try again or contact us on WhatsApp (+91 8200673143).';
       formStatus.className = 'form-status error';
     } finally {
       submitBtn.disabled = false;

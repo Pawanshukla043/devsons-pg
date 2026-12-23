@@ -1,5 +1,5 @@
 // Replace this URL after deploying your Google Apps Script as a Web App
-const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby2ux-vaDulW2gSJKo9mGO47COkRfNMjsR_6F43wqZVjjT6t-_wnnV_Y1L3bJgzPWS6/exec';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Footer year

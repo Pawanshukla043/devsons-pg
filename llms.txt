@@ -5,9 +5,10 @@
 ## Overview
 Dev Son's PG provides clean, furnished AC and Non-AC paying guest accommodation in Ahmedabad near Sola Bhagvat, Gota, and Chanakyapuri.
 
-- **Google Maps**: https://maps.app.goo.gl/kT7Y8XR5ZSjLfrKP9
-- **Phone / WhatsApp**: +91 8200673143
-- **Email**: ps0871249@gmail.com
+- **Website**: [Dev Son's PG Home](https://devsons-pg.vercel.app/)
+- **Google Maps**: [View Dev Son's PG on Google Maps](https://maps.app.goo.gl/kT7Y8XR5ZSjLfrKP9)
+- **Phone / WhatsApp**: [+91 8200673143](https://wa.me/918200673143?text=Hello%20Dev%20Son%27s%20PG%2C%20i%20want%20to%20know%20about%20the%20room%20availability.)
+- **Email**: [ps0871249@gmail.com](mailto:ps0871249@gmail.com)
 
 ## Room Types & Included Assets
 

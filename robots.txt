@@ -28,4 +28,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://devsons-pg.example.com/sitemap.xml
+Sitemap: https://devsons-pg.vercel.app/sitemap.xml

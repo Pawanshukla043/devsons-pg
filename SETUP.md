@@ -49,7 +49,7 @@ Follow the prompts to link and deploy to production (`vercel --prod`).
 
 ## 3. Update Domain & Submit to Search Engines
 
-1. Once deployed, copy your Vercel URL (or custom domain) and replace `https://devsons-pg.example.com/` in:
+1. Once deployed, copy your Vercel URL (or custom domain) and replace `https://devsons-pg.vercel.app/` in:
    - `index.html` (`canonical`, `og:url`, and JSON-LD `url`)
    - `robots.txt` (`Sitemap:` URL)
    - `sitemap.xml` (`<loc>` URL)

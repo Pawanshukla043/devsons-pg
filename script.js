@@ -1,64 +1,94 @@
-// Replace this URL after deploying your Google Apps Script as a Web App
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby2ux-vaDulW2gSJKo9mGO47COkRfNMjsR_6F43wqZVjjT6t-_wnnV_Y1L3bJgzPWS6/exec';
+const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Footer year
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  const panels = Array.from(document.querySelectorAll('.scene-panel'));
+  const dotsContainer = document.getElementById('sceneDots');
+  const stageBg = document.getElementById('stageBg');
+  const scrollProgress = document.getElementById('scrollProgress');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Carousel setup
-  const track = document.getElementById('carouselTrack');
-  const slides = track ? Array.from(track.children) : [];
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const dotsContainer = document.getElementById('carouselDots');
-  let currentIndex = 0;
-  let autoSlideTimer;
+  // Build scene indicator dots
+  const dots = panels.map((panel, idx) => {
+    const btn = document.createElement('button');
+    btn.className = `scene-dot ${idx === 0 ? 'active' : ''}`;
+    btn.setAttribute('aria-label', `Go to section ${idx + 1}`);
+    btn.addEventListener('click', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const targetY = (idx / (panels.length - 1)) * maxScroll;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    });
+    dotsContainer?.appendChild(btn);
+    return btn;
+  });
 
-  if (slides.length > 0 && dotsContainer) {
-    slides.forEach((_, idx) => {
-      const dot = document.createElement('button');
-      dot.className = `carousel-dot ${idx === 0 ? 'active' : ''}`;
-      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
-      dot.addEventListener('click', () => goToSlide(idx));
-      dotsContainer.appendChild(dot);
+  // Smooth scroll-driven 3D stage interpolation
+  let targetP = 0;
+  let currentP = 0;
+
+  function updateScrollTarget() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    targetP = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  }
+
+  window.addEventListener('scroll', updateScrollTarget, { passive: true });
+  updateScrollTarget();
+  currentP = targetP;
+
+  function renderStage() {
+    currentP += (targetP - currentP) * (reduceMotion ? 1 : 0.12);
+
+    if (scrollProgress) {
+      scrollProgress.style.width = `${currentP * 100}%`;
+    }
+
+    if (stageBg && !reduceMotion) {
+      const zoom = 1 + currentP * 0.14;
+      const panY = -currentP * 24;
+      stageBg.style.transform = `scale(${zoom}) translateY(${panY}px)`;
+    }
+
+    const total = panels.length - 1;
+    const exactIndex = currentP * total;
+    const activeIdx = Math.round(exactIndex);
+
+    panels.forEach((panel, i) => {
+      const dist = exactIndex - i;
+      const absDist = Math.abs(dist);
+      const op = Math.max(0, 1 - absDist * 1.45);
+      const scale = 1 - absDist * 0.08;
+      const translateY = dist * -45;
+      const blur = absDist > 0.15 ? Math.min(10, absDist * 8) : 0;
+
+      panel.style.opacity = op;
+      panel.style.transform = `translateY(${translateY}px) scale(${scale})`;
+      panel.style.filter = blur > 0.2 ? `blur(${blur}px)` : 'none';
+      panel.style.visibility = op < 0.02 ? 'hidden' : 'visible';
+      panel.classList.toggle('active', i === activeIdx);
     });
 
-    const dots = Array.from(dotsContainer.children);
-
-    function goToSlide(index) {
-      currentIndex = (index + slides.length) % slides.length;
-      track.style.transform = `translateX(-${currentIndex * 100}%)`;
-      dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
-      resetAutoSlide();
-    }
-
-    function resetAutoSlide() {
-      clearInterval(autoSlideTimer);
-      autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
-    }
-
-    prevBtn?.addEventListener('click', () => goToSlide(currentIndex - 1));
-    nextBtn?.addEventListener('click', () => goToSlide(currentIndex + 1));
-    resetAutoSlide();
+    dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+    requestAnimationFrame(renderStage);
   }
+
+  requestAnimationFrame(renderStage);
+
+  // Navbar & CTA anchor links jump to the matching scroll scene
+  document.querySelectorAll('[data-scene]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const idx = Number(link.getAttribute('data-scene'));
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: (idx / (panels.length - 1)) * maxScroll, behavior: 'smooth' });
+    });
+  });
 
   // Pre-select room type from room cards
   const roomSelect = document.getElementById('roomType');
   document.querySelectorAll('.select-room-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const room = btn.getAttribute('data-room');
-      if (roomSelect && room) {
-        roomSelect.value = room;
-      }
+      if (roomSelect && room) roomSelect.value = room;
     });
-  });
-
-  // Closable WhatsApp widget
-  const whatsappWidget = document.getElementById('whatsappWidget');
-  const closeWhatsapp = document.getElementById('closeWhatsapp');
-  closeWhatsapp?.addEventListener('click', () => {
-    whatsappWidget?.classList.add('hidden');
   });
 
   // Photo Gallery category filter
@@ -78,6 +108,13 @@ document.addEventListener('DOMContentLoaded', () => {
         item.classList.toggle('hidden', filter !== 'all' && category !== filter);
       });
     });
+  });
+
+  // Closable WhatsApp widget
+  const whatsappWidget = document.getElementById('whatsappWidget');
+  const closeWhatsapp = document.getElementById('closeWhatsapp');
+  closeWhatsapp?.addEventListener('click', () => {
+    whatsappWidget?.classList.add('hidden');
   });
 
   // Booking form submission to Google Apps Script
@@ -116,11 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-
       formStatus.textContent = 'Thank you! Your bed booking request has been received. Please check your email for confirmation.';
       formStatus.className = 'form-status success';
       bookingForm.reset();
-    } catch (err) {
+    } catch {
       formStatus.textContent = 'Something went wrong. Please try again or contact us on WhatsApp (+91 8200673143).';
       formStatus.className = 'form-status error';
     } finally {
@@ -128,29 +164,4 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.textContent = 'Book Your Bed';
     }
   });
-
-  // Scroll-triggered reveal animations
-  const revealTargets = document.querySelectorAll(
-    '.section-header, .room-card, .facility-card, .review-card, .photo-item, .booking-info, .booking-form, .map-embed-wrapper'
-  );
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    revealTargets.forEach((el, idx) => {
-      el.classList.add('reveal');
-      el.style.transitionDelay = `${(idx % 3) * 80}ms`;
-      observer.observe(el);
-    });
-  }
 });

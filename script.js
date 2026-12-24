@@ -128,4 +128,29 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.textContent = 'Book Your Bed';
     }
   });
+
+  // Scroll-triggered reveal animations
+  const revealTargets = document.querySelectorAll(
+    '.section-header, .room-card, .facility-card, .review-card, .photo-item, .booking-info, .booking-form, .map-embed-wrapper'
+  );
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(idx % 3) * 80}ms`;
+      observer.observe(el);
+    });
+  }
 });
